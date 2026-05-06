@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1707 Studio — Luxury Hair Salon | Lampasas, Texas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="icon" type="image/png" href="logo-removebg-preview1.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --white: #FFFFFF;
+            --off-white: #FDFCFB;
+            --cream: #F9F7F5;
+            --light: #E8E4E0;
+            --silver: #AAAAAA;
+            --mid: #777777;
+            --dark: #333333;
+            --deep-black: #111111;
+            --rose: #F7DFE5;
+            --rose-mid: #EFCDD6;
+            --rose-accent: #D4A0B0;
+            --rose-deep: #B07888;
+            --rose-dark: #8B5E6B;
+            --display: 'Playfair Display', Georgia, serif;
+            --body: 'Cormorant Garamond', Georgia, serif;
+            --sans: 'Jost', Helvetica Neue, sans-serif;
+            --ease: cubic-bezier(.22, 1, .36, 1);
+        }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: var(--body);
+            background: var(--white);
+            color: var(--deep-black);
+            line-height: 1.8;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        ::selection { background: var(--rose); color: var(--deep-black); }
+
+        img { max-width: 100%; display: block; }
+        a { text-decoration: none; color: inherit; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 clamp(1.5rem, 5vw, 3.5rem);
+        }
+
+        /* ── CURSOR ── */
+        .cursor-dot {
+            width: 7px; height: 7px;
+            background: var(--rose-accent);
+            border-radius: 50%;
+            position: fixed; pointer-events: none;
+            z-index: 99999;
+            transition: transform .15s ease;
+            display: none;
+        }
+        .cursor-ring {
+            width: 36px; height: 36px;
+            border: 1px solid var(--rose-mid);
+            border-radius: 50%;
+            position: fixed; pointer-events: none;
+            z-index: 99998;
+            transition: transform .3s var(--ease), width .3s, height .3s, border-color .3s;
+            transform: translate(-50%, -50%);
+            display: none;
+        }
+        @media (pointer: fine) {
+            .cursor-dot, .cursor-ring { display: block; }
+            body { cursor: none; }
+            a, button { cursor: none; }
+        }
+
+        /* ── REVEAL ── */
+        .r { opacity: 0; transform: translateY(40px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
+        .r.vis { opacity: 1; transform: translateY(0); }
+        .r-d1 { transition-delay: .12s; }
+        .r-d2 { transition-delay: .24s; }
+        .r-d3 { transition-delay: .36s; }
+        .r-d4 { transition-delay: .48s; }
+
+        /* ── TYPOGRAPHY ── */
+        .eyebrow {
+            font-family: var(--sans);
+            font-size: .72rem; font-weight: 400;
+            letter-spacing: .35em; text-transform: uppercase;
+            color: var(--rose-deep);
+            margin-bottom: 1.25rem;
+        }
+        .heading {
+            font-family: var(--display);
+            font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+            font-weight: 400; line-height: 1.12;
+            color: var(--deep-black);
+        }
+        .heading em { font-style: italic; color: var(--rose-deep); }
+        .heading-white { color: var(--white); }
+        .heading-white em { color: var(--rose); }
+
+        .rose-line {
+            width: 50px; height: 1.5px;
+            background: linear-gradient(90deg, var(--rose-accent), var(--rose));
+            margin: 1.75rem 0;
+        }
+        .rose-line-center { margin: 1.75rem auto; }
+
+        /* ═══════════ NAV ═══════════ */
+        .nav {
+            position: fixed; top: 0; left: 0; width: 100%;
+            z-index: 1000; padding: 1.5rem 0;
+            transition: all .5s var(--ease);
+        }
+        .nav.scrolled {
+            background: rgba(255,255,255,.95);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            padding: .9rem 0;
+            box-shadow: 0 1px 0 rgba(0,0,0,.04);
+        }
+        .nav-inner { display: flex; align-items: center; justify-content: space-between; }
+        .nav-brand {
+            font-family: var(--display);
+            font-size: 1.35rem; font-weight: 500;
+            letter-spacing: .12em; color: var(--deep-black);
+        }
+        .nav-brand span { color: var(--rose-accent); font-weight: 400; }
+        .nav-menu { display: flex; align-items: center; gap: 2.75rem; }
+        .nav-menu a {
+            font-family: var(--sans); font-size: .78rem; font-weight: 300;
+            letter-spacing: .16em; text-transform: uppercase;
+            color: var(--dark); position: relative; padding: .25rem 0;
+            transition: color .3s;
+        }
+        .nav-menu a::after {
+            content: ''; position: absolute; bottom: 0; left: 0;
+            width: 0; height: 1px; background: var(--rose-accent);
+            transition: width .4s var(--ease);
+        }
+        .nav-menu a:hover { color: var(--rose-deep); }
+        .nav-menu a:hover::after { width: 100%; }
+
+        .nav-cta {
+            padding: .6rem 1.8rem !important;
+            background: var(--deep-black) !important;
+            color: var(--white) !important;
+            letter-spacing: .18em !important;
+            font-weight: 400 !important;
+            transition: all .4s var(--ease) !important;
+        }
+        .nav-cta::after { display: none !important; }
+        .nav-cta:hover { background: var(--rose-deep) !important; }
+
+        .burger {
+            display: none; background: none; border: none;
+            cursor: pointer; padding: 6px; flex-direction: column; gap: 6px;
+        }
+        .burger span {
+            display: block; width: 28px; height: 1.5px;
+            background: var(--deep-black);
+            transition: all .4s var(--ease);
+        }
+
+        /* ═══════════ SIDEBAR ═══════════ */
+        .sidebar-overlay {
+            position: fixed; inset: 0;
+            background: rgba(17,17,17,.35);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            z-index: 9998;
+            opacity: 0; pointer-events: none;
+            transition: opacity .5s var(--ease);
+        }
+        .sidebar-overlay.open { opacity: 1; pointer-events: all; }
+
+        .sidebar {
+            position: fixed;
+            top: 0; right: 0;
+            width: 40%; max-width: 480px; min-width: 320px;
+            height: 100vh;
+            background: var(--white);
+            z-index: 9999;
+            transform: translateX(100%);
+            transition: transform .55s var(--ease);
+            display: flex; flex-direction: column;
+            box-shadow: -8px 0 40px rgba(0,0,0,.08);
+        }
+        .sidebar.open { transform: translateX(0); }
+
+        .sidebar-header {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 2rem 2.5rem;
+            border-bottom: 1px solid rgba(17,17,17,.05);
+        }
+        .sidebar-brand {
+            font-family: var(--display);
+            font-size: 1.15rem; font-weight: 500;
+            letter-spacing: .1em; color: var(--deep-black);
+        }
+        .sidebar-brand span { color: var(--rose-accent); }
+        .sidebar-close {
+            width: 44px; height: 44px;
+            display: flex; align-items: center; justify-content: center;
+            background: none; border: 1px solid rgba(17,17,17,.08);
+            cursor: pointer; color: var(--deep-black);
+            font-family: var(--sans); font-size: 1.2rem;
+            transition: all .3s var(--ease);
+        }
+        .sidebar-close:hover {
+            background: var(--rose);
+            border-color: var(--rose);
+        }
+
+        .sidebar-nav {
+            flex: 1;
+            display: flex; flex-direction: column;
+            justify-content: center;
+            padding: 2rem 2.5rem;
+            gap: .5rem;
+        }
+        .sidebar-nav a {
+            font-family: var(--display);
+            font-size: 1.6rem; font-weight: 400;
+            letter-spacing: .04em;
+            color: var(--deep-black);
+            padding: .85rem 0;
+            border-bottom: 1px solid rgba(17,17,17,.04);
+            transition: all .3s var(--ease);
+            opacity: 0; transform: translateX(30px);
+        }
+        .sidebar.open .sidebar-nav a {
+            opacity: 1; transform: translateX(0);
+        }
+        .sidebar.open .sidebar-nav a:nth-child(1) { transition-delay: .15s; }
+        .sidebar.open .sidebar-nav a:nth-child(2) { transition-delay: .2s; }
+        .sidebar.open .sidebar-nav a:nth-child(3) { transition-delay: .25s; }
+        .sidebar.open .sidebar-nav a:nth-child(4) { transition-delay: .3s; }
+        .sidebar.open .sidebar-nav a:nth-child(5) { transition-delay: .35s; }
+        .sidebar.open .sidebar-nav a:nth-child(6) { transition-delay: .4s; }
+        .sidebar.open .sidebar-nav a:nth-child(7) { transition-delay: .45s; }
+        .sidebar-nav a:last-child { border-bottom: none; }
+        .sidebar-nav a:hover { color: var(--rose-deep); padding-left: .75rem; }
+
+        .sidebar-cta {
+            padding: 2rem 2.5rem;
+            border-top: 1px solid rgba(17,17,17,.05);
+        }
+        .sidebar-cta a {
+            display: block; text-align: center;
+            padding: 1rem; background: var(--deep-black);
+            color: var(--white);
+            font-family: var(--sans); font-size: .78rem;
+            font-weight: 400; letter-spacing: .2em;
+            text-transform: uppercase;
+            transition: all .4s var(--ease);
+        }
+        .sidebar-cta a:hover { background: var(--rose-deep); }
+
+        .sidebar-footer {
+            padding: 1.5rem 2.5rem;
+            border-top: 1px solid rgba(17,17,17,.04);
+        }
+        .sidebar-footer p {
+            font-family: var(--sans);
+            font-size: .75rem; font-weight: 300;
+            color: var(--silver); line-height: 1.7;
+        }
+        .sidebar-footer a { color: var(--rose-deep); }
+
+        /* ═══════════ HERO ═══════════ */
+        .hero {
+            min-height: 100vh;
+            display: flex; align-items: center;
+            position: relative;
+            background: var(--deep-black);
+            overflow: hidden;
+        }
+        .hero::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 80%, rgba(247,223,229,.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(247,223,229,.04) 0%, transparent 45%);
+            pointer-events: none;
+        }
+        .hero::after {
+            content: ''; position: absolute; inset: 0;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 600 600' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.018'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .hero-grid {
+            display: grid; grid-template-columns: 1.1fr .9fr;
+            gap: 4rem; align-items: center;
+            position: relative; z-index: 1; width: 100%;
+        }
+        .hero-text { padding: 3rem 0; }
+        .hero-eyebrow {
+            font-family: var(--sans); font-size: .72rem; font-weight: 300;
+            letter-spacing: .45em; text-transform: uppercase;
+            color: var(--rose);
+            margin-bottom: 2.5rem;
+            opacity: 0; animation: heroFade 1s var(--ease) .4s forwards;
+        }
+        .hero-eyebrow .dot {
+            display: inline-block; width: 4px; height: 4px;
+            background: var(--rose-accent); border-radius: 50%;
+            margin: 0 1.25rem; vertical-align: middle;
+        }
+        .hero-title {
+            font-family: var(--display);
+            font-size: clamp(3.2rem, 7.5vw, 6rem);
+            font-weight: 400; line-height: 1;
+            color: var(--white); letter-spacing: -.02em;
+            margin-bottom: .75rem;
+            opacity: 0; animation: heroFade 1.1s var(--ease) .6s forwards;
+        }
+        .hero-title em { font-style: italic; color: var(--rose); font-weight: 400; }
+        .hero-subtitle {
+            font-family: var(--body); font-size: 1.25rem;
+            font-weight: 300; font-style: italic;
+            color: rgba(255,255,255,.35); margin-bottom: 1rem;
+            opacity: 0; animation: heroFade 1s var(--ease) .8s forwards;
+        }
+        .hero-desc {
+            font-family: var(--sans); font-size: .92rem; font-weight: 300;
+            line-height: 1.85; color: rgba(255,255,255,.3);
+            max-width: 420px; margin-bottom: 3rem;
+            opacity: 0; animation: heroFade 1s var(--ease) .9s forwards;
+        }
+        .hero-ctas {
+            display: flex; gap: 1.25rem; flex-wrap: wrap;
+            opacity: 0; animation: heroFade 1s var(--ease) 1.1s forwards;
+        }
+
+        .btn {
+            display: inline-flex; align-items: center; gap: .75rem;
+            padding: 1.1rem 2.75rem;
+            font-family: var(--sans); font-size: .78rem; font-weight: 400;
+            letter-spacing: .22em; text-transform: uppercase;
+            border: none; cursor: pointer; position: relative;
+            overflow: hidden; transition: all .5s var(--ease);
+        }
+        .btn-fill { background: var(--white); color: var(--deep-black); }
+        .btn-fill::before {
+            content: ''; position: absolute; inset: 0;
+            background: var(--rose);
+            transform: translateX(-101%);
+            transition: transform .5s var(--ease);
+        }
+        .btn-fill:hover::before { transform: translateX(0); }
+        .btn-fill span { position: relative; z-index: 1; }
+        .btn-fill:hover span { color: var(--deep-black); }
+
+        .btn-ghost {
+            background: transparent;
+            color: rgba(255,255,255,.6);
+            border: 1px solid rgba(255,255,255,.12);
+        }
+        .btn-ghost:hover { border-color: var(--rose-accent); color: var(--rose); }
+
+        .hero-visual {
+            position: relative;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; animation: heroFade 1.3s var(--ease) .7s forwards;
+        }
+        .hero-visual-frame {
+            position: relative; width: 100%; max-width: 420px;
+        }
+        .hero-visual-frame::before {
+            content: ''; position: absolute;
+            inset: -14px; border: 1px solid rgba(247,223,229,.12);
+            pointer-events: none; transition: all .6s var(--ease);
+        }
+        .hero-visual-frame:hover::before {
+            inset: -20px; border-color: rgba(247,223,229,.25);
+        }
+        .hero-visual-frame::after {
+            content: ''; position: absolute;
+            top: -6px; right: -6px;
+            width: 50px; height: 50px;
+            border-top: 1px solid var(--rose-accent);
+            border-right: 1px solid var(--rose-accent);
+            opacity: .3;
+        }
+        .hero-visual-frame img { width: 100%; height: 520px; object-fit: cover; }
+        .hero-visual-label {
+            position: absolute; bottom: -1rem; left: 2rem;
+            font-family: var(--sans); font-size: .65rem;
+            letter-spacing: .3em; text-transform: uppercase;
+            color: var(--rose);
+            background: var(--deep-black); padding: .5rem 1.25rem; z-index: 2;
+        }
+
+        .hero-scroll {
+            position: absolute; bottom: 2.5rem; left: 50%;
+            transform: translateX(-50%);
+            display: flex; flex-direction: column;
+            align-items: center; gap: .75rem; z-index: 2;
+            opacity: 0; animation: heroFade 1s var(--ease) 1.5s forwards;
+        }
+        .hero-scroll-text {
+            font-family: var(--sans); font-size: .6rem;
+            letter-spacing: .35em; text-transform: uppercase;
+            color: rgba(255,255,255,.2);
+            writing-mode: vertical-rl;
+        }
+        .hero-scroll-line {
+            width: 1px; height: 40px;
+            background: linear-gradient(to bottom, var(--rose-accent), transparent);
+            opacity: .3; animation: scrollPulse 2s ease infinite;
+        }
+
+        @keyframes heroFade {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes scrollPulse {
+            0%, 100% { opacity: .3; transform: scaleY(1); }
+            50% { opacity: .6; transform: scaleY(1.2); }
+        }
+
+        /* ═══════════ MARQUEE ═══════════ */
+        .marquee {
+            background: var(--rose);
+            padding: 1.1rem 0; overflow: hidden;
+        }
+        .marquee-track {
+            display: flex;
+            animation: marqueeScroll 25s linear infinite;
+            white-space: nowrap;
+        }
+        .marquee-item {
+            font-family: var(--display); font-size: .85rem;
+            font-weight: 400; letter-spacing: .25em;
+            text-transform: uppercase; color: var(--rose-dark);
+            padding: 0 2.5rem; flex-shrink: 0; opacity: .8;
+        }
+        .marquee-item .sep {
+            display: inline-block; width: 4px; height: 4px;
+            background: var(--rose-accent); border-radius: 50%;
+            margin: 0 2rem; vertical-align: middle;
+        }
+        @keyframes marqueeScroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* ═══════════ ABOUT ═══════════ */
+        .about {
+            padding: clamp(6rem, 12vw, 11rem) 0;
+            background: var(--white);
+        }
+        .about-grid {
+            display: grid; grid-template-columns: .85fr 1.15fr;
+            gap: clamp(3rem, 7vw, 7rem); align-items: center;
+        }
+        .about-visual { position: relative; }
+        .about-visual img { width: 100%; height: 580px; object-fit: cover; }
+        .about-visual-accent {
+            position: absolute; bottom: -20px; right: -20px;
+            width: 120px; height: 120px;
+            border: 1px solid var(--rose-mid); z-index: -1;
+        }
+        .about-visual-label {
+            position: absolute; top: 2rem; left: -1rem;
+            font-family: var(--sans); font-size: .6rem;
+            letter-spacing: .35em; text-transform: uppercase;
+            color: var(--rose-accent);
+            writing-mode: vertical-rl; transform: rotate(180deg);
+        }
+        .about-content .heading { margin-bottom: 1.75rem; }
+        .about-quote {
+            font-family: var(--body); font-size: 1.2rem;
+            font-weight: 300; font-style: italic;
+            line-height: 2; color: var(--dark);
+            margin-bottom: 2rem; padding-left: 2rem;
+            border-left: 2px solid var(--rose-mid);
+        }
+        .about-text {
+            font-family: var(--sans); font-size: .95rem;
+            font-weight: 300; line-height: 1.9;
+            color: var(--mid); margin-bottom: 3rem;
+        }
+        .about-stats {
+            display: flex; gap: 3.5rem;
+            padding-top: 2.5rem;
+            border-top: 1px solid rgba(17,17,17,.06);
+        }
+        .about-stat-num {
+            font-family: var(--display); font-size: 2.5rem;
+            font-weight: 400; color: var(--deep-black);
+            line-height: 1.1; display: block;
+        }
+        .about-stat-label {
+            font-family: var(--sans); font-size: .7rem;
+            letter-spacing: .2em; text-transform: uppercase;
+            color: var(--rose-deep); margin-top: .35rem; display: block;
+        }
+
+        /* ═══════════ SERVICES ═══════════ */
+        .services {
+            padding: clamp(6rem, 12vw, 11rem) 0;
+            background: var(--deep-black);
+            position: relative; overflow: hidden;
+        }
+        .services::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 15% 85%, rgba(247,223,229,.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 85% 15%, rgba(247,223,229,.04) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .svc-header { text-align: center; margin-bottom: 5rem; position: relative; z-index: 1; }
+        .svc-header .eyebrow { color: var(--rose-accent); }
+        .svc-header .heading { color: var(--white); }
+
+        .svc-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr);
+            gap: 0; position: relative; z-index: 1;
+        }
+        .svc-card {
+            padding: 3.5rem 2.25rem; text-align: center;
+            border-right: 1px solid rgba(255,255,255,.04);
+            position: relative; transition: all .6s var(--ease);
+        }
+        .svc-card:last-child { border-right: none; }
+        .svc-card::before {
+            content: ''; position: absolute;
+            top: 0; left: 50%; width: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--rose-accent), transparent);
+            transition: all .6s var(--ease); transform: translateX(-50%);
+        }
+        .svc-card:hover::before { width: 80%; }
+        .svc-card:hover { background: rgba(255,255,255,.015); }
+        .svc-num {
+            font-family: var(--display); font-size: .7rem;
+            letter-spacing: .15em; color: rgba(247,223,229,.25);
+            margin-bottom: 2rem; display: block;
+        }
+        .svc-icon-wrap {
+            width: 52px; height: 52px;
+            margin: 0 auto 2rem;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 50%;
+            transition: all .4s var(--ease);
+        }
+        .svc-card:hover .svc-icon-wrap {
+            border-color: var(--rose-accent);
+            background: rgba(247,223,229,.06);
+        }
+        .svc-icon-wrap svg {
+            width: 22px; height: 22px;
+            stroke: var(--white);
+            fill: none;
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            opacity: .7;
+            transition: opacity .4s;
+        }
+        .svc-card:hover .svc-icon-wrap svg { opacity: 1; }
+
+        .svc-card h3 {
+            font-family: var(--display); font-size: 1.5rem;
+            font-weight: 400; color: var(--white);
+            margin-bottom: 1.25rem; letter-spacing: .03em;
+        }
+        .svc-card p {
+            font-family: var(--sans); font-size: .88rem;
+            font-weight: 300; line-height: 1.85;
+            color: rgba(255,255,255,.35);
+        }
+        .svc-link {
+            display: inline-block; margin-top: 1.5rem;
+            font-family: var(--sans); font-size: .7rem;
+            letter-spacing: .2em; text-transform: uppercase;
+            color: var(--rose-accent);
+            opacity: 0; transform: translateY(8px);
+            transition: all .4s var(--ease);
+        }
+        .svc-card:hover .svc-link { opacity: 1; transform: translateY(0); }
+
+        /* ═══════════ PORTFOLIO ═══════════ */
+        .portfolio { padding: clamp(6rem, 12vw, 11rem) 0; background: var(--cream); }
+        .port-header {
+            display: flex; align-items: flex-end;
+            justify-content: space-between; margin-bottom: 4rem;
+        }
+        .port-header-right {
+            font-family: var(--sans); font-size: .85rem;
+            font-weight: 300; color: var(--mid);
+            max-width: 300px; text-align: right; line-height: 1.7;
+        }
+        .port-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            grid-template-rows: 340px 340px;
+            gap: 14px;
+        }
+        .port-item { position: relative; overflow: hidden; }
+        .port-item img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 1s var(--ease);
+        }
+        .port-item:hover img { transform: scale(1.05); }
+        .port-overlay {
+            position: absolute; inset: 0;
+            background: linear-gradient(to top, rgba(17,17,17,.4), transparent 50%);
+            opacity: 0; transition: opacity .5s var(--ease);
+            display: flex; align-items: flex-end; padding: 2rem;
+        }
+        .port-item:hover .port-overlay { opacity: 1; }
+        .port-overlay-text {
+            font-family: var(--display); font-size: 1.1rem;
+            color: var(--white); letter-spacing: .05em;
+        }
+        .port-item:nth-child(1) { grid-column: 1 / 6; grid-row: 1 / 2; }
+        .port-item:nth-child(2) { grid-column: 6 / 9; grid-row: 1 / 2; }
+        .port-item:nth-child(3) { grid-column: 9 / 13; grid-row: 1 / 3; }
+        .port-item:nth-child(4) { grid-column: 1 / 5; grid-row: 2 / 3; }
+        .port-item:nth-child(5) { grid-column: 5 / 9; grid-row: 2 / 3; }
+
+        /* ═══════════ TESTIMONIALS ═══════════ */
+        .testi { padding: clamp(6rem, 12vw, 11rem) 0; background: var(--white); }
+        .testi-header { text-align: center; margin-bottom: 4.5rem; }
+        .testi-grid {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 2.5rem; max-width: 960px; margin: 0 auto;
+        }
+        .testi-card {
+            padding: 3.5rem 3rem; background: var(--off-white);
+            border: 1px solid rgba(17,17,17,.04);
+            position: relative; transition: all .5s var(--ease);
+        }
+        .testi-card::before {
+            content: '\201C'; font-family: var(--display);
+            font-size: 8rem; line-height: .6;
+            color: var(--rose-mid); opacity: .4;
+            position: absolute; top: 1.5rem; right: 2rem;
+        }
+        .testi-card:hover {
+            border-color: var(--rose-mid);
+            box-shadow: 0 20px 60px rgba(17,17,17,.04);
+            transform: translateY(-4px);
+        }
+        .testi-stars { display: flex; gap: .25rem; margin-bottom: 1.75rem; }
+        .testi-stars svg { width: 14px; height: 14px; fill: var(--rose-accent); opacity: .6; }
+        .testi-text {
+            font-family: var(--body); font-size: 1.15rem;
+            font-weight: 300; font-style: italic;
+            line-height: 2; color: var(--dark);
+            margin-bottom: 2rem; position: relative; z-index: 1;
+        }
+        .testi-author {
+            font-family: var(--sans); font-size: .72rem;
+            font-weight: 400; letter-spacing: .25em;
+            text-transform: uppercase; color: var(--deep-black);
+            display: flex; align-items: center; gap: 1rem;
+        }
+        .testi-author::before {
+            content: ''; width: 24px; height: 1px;
+            background: var(--rose-accent);
+        }
+
+        /* ═══════════ LOCATION ═══════════ */
+        .location { padding: clamp(6rem, 12vw, 11rem) 0; background: var(--cream); }
+        .loc-grid {
+            display: grid; grid-template-columns: 1fr 1.35fr;
+            gap: clamp(2rem, 5vw, 5rem); align-items: start;
+        }
+        .loc-info .heading { margin-bottom: 1rem; }
+        .hours-card {
+            background: var(--deep-black); padding: 3.25rem; margin-top: .5rem;
+        }
+        .hours-title {
+            font-family: var(--display); font-size: 1.3rem;
+            font-weight: 400; color: var(--white);
+            letter-spacing: .06em; margin-bottom: 2.25rem;
+        }
+        .hours-row {
+            display: flex; justify-content: space-between;
+            padding: .85rem 0;
+            border-bottom: 1px solid rgba(255,255,255,.04);
+        }
+        .hours-row:last-of-type { border-bottom: none; }
+        .hours-day {
+            font-family: var(--sans); font-size: .88rem;
+            font-weight: 300; color: rgba(255,255,255,.45);
+        }
+        .hours-time {
+            font-family: var(--sans); font-size: .88rem;
+            font-weight: 400; color: var(--white);
+        }
+        .hours-closed {
+            font-family: var(--sans); font-size: .88rem;
+            font-weight: 300; color: var(--rose); font-style: italic;
+        }
+        .hours-addr {
+            margin-top: 2.25rem; padding-top: 1.75rem;
+            border-top: 1px solid rgba(255,255,255,.06);
+        }
+        .hours-addr p {
+            font-family: var(--sans); font-size: .85rem;
+            font-weight: 300; color: rgba(255,255,255,.3);
+            line-height: 1.8; margin-bottom: .5rem;
+        }
+        .hours-addr a {
+            font-family: var(--sans); font-size: .78rem;
+            font-weight: 300; letter-spacing: .12em;
+            text-transform: uppercase; color: var(--rose);
+            border-bottom: 1px solid rgba(247,223,229,.3);
+            padding-bottom: 2px; transition: all .3s;
+        }
+        .hours-addr a:hover { color: var(--rose-mid); border-color: var(--rose-mid); }
+
+        .map-wrap { height: 100%; min-height: 480px; position: relative; }
+        .map-wrap::before {
+            content: ''; position: absolute;
+            inset: -10px; border: 1px solid var(--rose-mid);
+            opacity: .25; z-index: 1; pointer-events: none;
+        }
+        .map-wrap iframe { width: 100%; height: 100%; min-height: 480px; border: none; }
+
+        /* ═══════════ CTA ═══════════ */
+        .cta {
+            padding: clamp(6rem, 12vw, 10rem) 0;
+            background: var(--deep-black);
+            text-align: center; position: relative; overflow: hidden;
+        }
+        .cta::before {
+            content: ''; position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at 30% 70%, rgba(247,223,229,.07) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 30%, rgba(247,223,229,.04) 0%, transparent 40%);
+            pointer-events: none;
+        }
+        .cta-inner { position: relative; z-index: 1; }
+        .cta .heading { margin-bottom: 1rem; }
+        .cta-sub {
+            font-family: var(--body); font-size: 1.15rem;
+            font-weight: 300; font-style: italic;
+            color: rgba(255,255,255,.35);
+            max-width: 480px; margin: 0 auto 3.5rem; line-height: 1.85;
+        }
+        .cta-btns {
+            display: flex; justify-content: center;
+            gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem;
+        }
+        .cta-contact {
+            display: inline-flex; align-items: center; gap: .6rem;
+            padding: .85rem 1.75rem;
+            font-family: var(--sans); font-size: .75rem;
+            font-weight: 300; letter-spacing: .15em;
+            text-transform: uppercase;
+            border: 1px solid rgba(255,255,255,.08);
+            color: rgba(255,255,255,.5);
+            background: transparent; transition: all .4s var(--ease);
+        }
+        .cta-contact:hover {
+            border-color: var(--rose-accent);
+            color: var(--rose);
+            background: rgba(247,223,229,.04);
+        }
+        .cta-contact svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; opacity: .7; }
+        .cta-info {
+            font-family: var(--sans); font-size: .85rem;
+            font-weight: 300; color: rgba(255,255,255,.2);
+        }
+        .cta-info a {
+            color: rgba(255,255,255,.35); transition: color .3s;
+            border-bottom: 1px solid rgba(255,255,255,.08); padding-bottom: 1px;
+        }
+        .cta-info a:hover { color: var(--rose); border-color: var(--rose-accent); }
+
+        /* ═══════════ FOOTER ═══════════ */
+        .footer {
+            padding: 2.5rem 0;
+            background: #0E0E0E;
+            border-top: 1px solid rgba(255,255,255,.03);
+        }
+        .footer-inner {
+            display: flex; align-items: center;
+            justify-content: space-between; flex-wrap: wrap; gap: 1.5rem;
+        }
+        .footer-brand {
+            font-family: var(--display); font-size: 1rem;
+            font-weight: 500; letter-spacing: .15em;
+            color: rgba(255,255,255,.4);
+        }
+        .footer-brand span { color: var(--rose-accent); font-weight: 400; }
+        .footer-copy {
+            font-family: var(--sans); font-size: .72rem;
+            font-weight: 300; color: rgba(255,255,255,.15); letter-spacing: .05em;
+        }
+        .footer-socials { display: flex; gap: .75rem; }
+        .footer-socials a {
+            width: 38px; height: 38px;
+            display: flex; align-items: center; justify-content: center;
+            border: 1px solid rgba(255,255,255,.06);
+            color: rgba(255,255,255,.3);
+            transition: all .4s var(--ease);
+        }
+        .footer-socials a:hover {
+            border-color: var(--rose-accent);
+            color: var(--rose);
+            background: rgba(247,223,229,.04);
+        }
+        .footer-socials svg { width: 16px; height: 16px; fill: currentColor; }
+
+        /* ═══════════ RESPONSIVE ═══════════ */
+        @media (max-width: 1024px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-text { order: 2; }
+            .hero-visual { order: 1; }
+            .hero-desc { margin: 0 auto 3rem; }
+            .hero-ctas { justify-content: center; }
+            .hero-visual-frame { max-width: 340px; margin: 0 auto; }
+            .hero-visual-frame img { height: 400px; }
+            .about-grid { grid-template-columns: 1fr; }
+            .about-visual { order: -1; }
+            .about-visual img { height: 420px; }
+            .about-stats { justify-content: center; }
+            .svc-grid { grid-template-columns: 1fr 1fr; }
+            .svc-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,.04); }
+            .svc-card:nth-child(3), .svc-card:nth-child(4) { border-bottom: none; }
+            .port-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+            .port-item, .port-item:nth-child(1), .port-item:nth-child(2),
+            .port-item:nth-child(3), .port-item:nth-child(4), .port-item:nth-child(5) {
+                grid-column: auto; grid-row: auto; height: 320px;
+            }
+            .port-item:nth-child(5) { grid-column: 1 / -1; }
+            .loc-grid { grid-template-columns: 1fr; }
+            .port-header { flex-direction: column; align-items: flex-start; gap: 1rem; }
+            .port-header-right { text-align: left; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .burger { display: flex; }
+            .sidebar { width: 60%; max-width: none; min-width: 0; }
+            .sidebar-nav { padding: 1.5rem 2rem; }
+            .sidebar-nav a { font-size: 1.3rem; }
+            .sidebar-header { padding: 1.5rem 2rem; }
+            .sidebar-cta { padding: 1.5rem 2rem; }
+            .sidebar-footer { padding: 1.25rem 2rem; }
+            .hero { min-height: auto; padding: 7rem 0 5rem; }
+            .hero-title { font-size: clamp(2.5rem, 10vw, 4rem); }
+            .svc-grid { grid-template-columns: 1fr; }
+            .svc-card { border-right: none; border-bottom: 1px solid rgba(255,255,255,.04); }
+            .svc-card:last-child { border-bottom: none; }
+            .testi-grid { grid-template-columns: 1fr; }
+            .cta-btns { flex-direction: column; align-items: center; }
+            .footer-inner { flex-direction: column; text-align: center; }
+            .port-grid { grid-template-columns: 1fr; }
+            .port-item, .port-item:nth-child(1), .port-item:nth-child(2),
+            .port-item:nth-child(3), .port-item:nth-child(4), .port-item:nth-child(5) {
+                grid-column: auto; grid-row: auto; height: 280px;
+            }
+            .about-stats { flex-direction: column; align-items: center; gap: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor-dot" id="cursorDot"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <span class="sidebar-brand">1707 <span>Studio</span></span>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close menu">&times;</button>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="#about" onclick="closeSidebar()">About</a>
+        <a href="#services" onclick="closeSidebar()">Services</a>
+        <a href="#portfolio" onclick="closeSidebar()">Portfolio</a>
+        <a href="#reviews" onclick="closeSidebar()">Reviews</a>
+        <a href="#location" onclick="closeSidebar()">Visit</a>
+        <a href="#contact" onclick="closeSidebar()">Contact</a>
+        <a href="https://booksy.com/en-us/1689100_1707-studio_hair-salon_37047_lampasas?do=invite" target="_blank" rel="noopener">Book Now</a>
+    </nav>
+    <div class="sidebar-cta">
+        <a href="https://booksy.com/en-us/1689100_1707-studio_hair-salon_37047_lampasas?do=invite" target="_blank" rel="noopener">Book on Booksy</a>
+    </div>
+    <div class="sidebar-footer">
+        <p><a href="tel:+12545350696">+1 254-535-0696</a></p>
+        <p><a href="mailto:luxhairbyshy@gmail.com">luxhairbyshy@gmail.com</a></p>
+        <p style="margin-top:.5rem;">Lampasas, Texas</p>
+    </div>
+</div>
+
+<!-- ═══════ NAV ═══════ -->
+<nav class="nav" id="nav">
+    <div class="container nav-inner">
+        <a href="#" class="nav-brand">1707 <span>Studio</span></a>
+        <div class="nav-menu">
+            <a href="#about">About</a>
+            <a href="#services">Services</a>
+            <a href="#portfolio">Portfolio</a>
+            <a href="#reviews">Reviews</a>
+            <a href="#location">Visit</a>
+            <a href="https://booksy.com/en-us/1689100_1707-studio_hair-salon_37047_lampasas?do=invite" target="_blank" rel="noopener" class="nav-cta">Book Now</a>
+        </div>
+        <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+</nav>
+
+<!-- ═══════ HERO ═══════ -->
+<section class="hero">
+    <div class="container hero-grid">
+        <div class="hero-text">
+            <p class="hero-eyebrow">Hair Salon <span class="dot"></span> Lampasas, Texas</p>
+            <h1 class="hero-title">1707<br><em>Studio</em></h1>
+            <p class="hero-subtitle">Where detail meets beauty</p>
+            <p class="hero-desc">Modern extensions, soft lived-in color, and timeless cuts crafted in a relaxed, elevated space — designed for the woman who knows her worth.</p>
+            <div class="hero-ctas">
+                <a href="https://booksy.com/en-us/1689100_1707-studio_hair-salon_37047_lampasas?do=invite" target="_blank" rel="noopener" class="btn btn-fill"><span>Book Now on Booksy</span></a>
+                <a href="#portfolio" class="btn btn-ghost">View Our Work</a>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="hero-visual-frame">
+                <img src="logo.jpg" alt="1707 Studio">
+            </div>
+            <span class="hero-visual-label">Est. Lampasas, TX</span>
+        </div>
+    </div>
+    <div class="hero-scroll">
+        <span class="hero-scroll-text">Scroll</span>
+        <span class="hero-scroll-line"></span>
+    </div>
+</section>
+
+<!-- ═══════ MARQUEE ═══════ -->
+<div class="marquee">
+    <div class="marquee-track">
+        <span class="marquee-item">Cuts <span class="sep"></span></span>
+        <span class="marquee-item">Hot-Tools <span class="sep"></span></span>
+        <span class="marquee-item">Color Treatments <span class="sep"></span></span>
+        <span class="marquee-item">Extensions <span class="sep"></span></span>
+        <span class="marquee-item">Lived-In Color <span class="sep"></span></span>
+        <span class="marquee-item">Balayage <span class="sep"></span></span>
+        <span class="marquee-item">Cuts <span class="sep"></span></span>
+        <span class="marquee-item">Hot-Tools <span class="sep"></span></span>
+        <span class="marquee-item">Color Treatments <span class="sep"></span></span>
+        <span class="marquee-item">Extensions <span class="sep"></span></span>
+        <span class="marquee-item">Lived-In Color <span class="sep"></span></span>
+        <span class="marquee-item">Balayage <span class="sep"></span></span>
+    </div>
+</div>
+
+<!-- ═══════ ABOUT ═══════ -->
+<section class="about" id="about">
+    <div class="container about-grid">
+        <div class="about-visual r">
+            <img src="p1.jpg" alt="1707 Studio">
+            <div class="about-visual-accent"></div>
+            <span class="about-visual-label">Since Opening</span>
+        </div>
+        <div class="about-content">
+            <p class="eyebrow r">Our Story</p>
+            <h2 class="heading r r-d1">A detail-driven<br>approach to <em>hair</em></h2>
+            <div class="rose-line r r-d2"></div>
+            <blockquote class="about-quote r r-d2">"A detail-driven hairstylist creating modern extensions, soft lived-in color, and timeless cuts in a relaxed, elevated space. My goal is hair that feels natural, confident, and uniquely you."</blockquote>
+            <p class="about-text r r-d3">Every appointment at 1707 Studio is a personalized experience. We take the time to understand your vision, lifestyle, and hair goals — because you deserve nothing less than extraordinary.</p>
+            <div class="about-stats r r-d4">
+                <div><span class="about-stat-num">1707</span><span class="about-stat-label">Studio</span></div>
+                <div><span class="about-stat-num">100%</span><span class="about-stat-label">Client Focus</span></div>
+                <div><span class="about-stat-num">4+</span><span class="about-stat-label">Services</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ SERVICES ═══════ -->
+<section class="services" id="services">
+    <div class="container">
+        <div class="svc-header">
+            <p class="eyebrow r">What We Offer</p>
+            <h2 class="heading heading-white r r-d1">Our Services</h2>
+            <div class="rose-line rose-line-center r r-d2"></div>
+        </div>
+        <div class="svc-grid">
+            <div class="svc-card r">
+                <span class="svc-num">01</span>
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><line x1="20" y1="4" x2="8.12" y2="15.88"/><line x1="14.47" y1="14.48" x2="20" y2="20"/><line x1="8.12" y1="8.12" x2="12" y2="12"/></svg>
+                </div>
+                <h3>Cuts</h3>
+                <p>Precision cuts tailored to your face shape, hair texture, and personal style. Timeless looks crafted with an eye for every detail.</p>
+                <span class="svc-link">Learn More</span>
+            </div>
+            <div class="svc-card r r-d1">
+                <span class="svc-num">02</span>
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24"><path d="M12 12c0-3 2.5-6 2.5-6S17 9 17 12a5 5 0 01-10 0c0-3 2.5-6 2.5-6S12 9 12 12z"/><path d="M8.5 19.5c0-2 1.5-3.5 3.5-3.5s3.5 1.5 3.5 3.5"/></svg>
+                </div>
+                <h3>Hot-Tools</h3>
+                <p>Professional blowouts, curls, and styling using premium tools for a polished, lasting finish that turns heads.</p>
+                <span class="svc-link">Learn More</span>
+            </div>
+            <div class="svc-card r r-d2">
+                <span class="svc-num">03</span>
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="9" cy="12" r="2.5"/><circle cx="15" cy="16" r="2.5"/><path d="M16 6.5a4 4 0 01-3 3.87"/><path d="M11.5 12a4 4 0 013.5 3.87"/></svg>
+                </div>
+                <h3>Color</h3>
+                <p>Soft, lived-in color and dimensional highlights that grow out beautifully and feel effortlessly natural.</p>
+                <span class="svc-link">Learn More</span>
+            </div>
+            <div class="svc-card r r-d3">
+                <span class="svc-num">04</span>
+                <div class="svc-icon-wrap">
+                    <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z" opacity="0"/><path d="M7 17c0-3 2-5 5-8 3 3 5 5 5 8"/><path d="M9 14c0-2 1.5-3.5 3-5 1.5 1.5 3 3 3 5"/><line x1="12" y1="2" x2="12" y2="6"/><line x1="4.93" y1="4.93" x2="7.76" y2="7.76"/><line x1="2" y1="12" x2="6" y2="12"/></svg>
+                </div>
+                <h3>Extensions</h3>
+                <p>Seamless, modern extensions for added length and volume. Expertly blended for a natural, confident look.</p>
+                <span class="svc-link">Learn More</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ PORTFOLIO ═══════ -->
+<section class="portfolio" id="portfolio">
+    <div class="container">
+        <div class="port-header">
+            <div>
+                <p class="eyebrow r">Our Work</p>
+                <h2 class="heading r r-d1">Portfolio</h2>
+                <div class="rose-line r r-d2"></div>
+            </div>
+            <p class="port-header-right r r-d2">Every look is custom — designed around you, your hair, and your lifestyle.</p>
+        </div>
+        <div class="port-grid">
+            <div class="port-item r">
+                <img src="p1.jpg" alt="1707 Studio work">
+                <div class="port-overlay"><span class="port-overlay-text">Lived-In Color</span></div>
+            </div>
+            <div class="port-item r r-d1">
+                <img src="p2.jpg" alt="1707 Studio work">
+                <div class="port-overlay"><span class="port-overlay-text">Modern Extensions</span></div>
+            </div>
+            <div class="port-item r r-d2">
+                <img src="p3.jpg" alt="1707 Studio work">
+                <div class="port-overlay"><span class="port-overlay-text">Timeless Cut</span></div>
+            </div>
+            <div class="port-item r r-d3">
+                <img src="p4.jpg" alt="1707 Studio work">
+                <div class="port-overlay"><span class="port-overlay-text">Soft Balayage</span></div>
+            </div>
+            <div class="port-item r r-d4">
+                <img src="p5.jpg" alt="1707 Studio work">
+                <div class="port-overlay"><span class="port-overlay-text">Styled Finish</span></div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ TESTIMONIALS ═══════ -->
+<section class="testi" id="reviews">
+    <div class="container">
+        <div class="testi-header">
+            <p class="eyebrow r">Client Love</p>
+            <h2 class="heading r r-d1">What They Say</h2>
+            <div class="rose-line rose-line-center r r-d2"></div>
+        </div>
+        <div class="testi-grid">
+            <div class="testi-card r">
+                <div class="testi-stars">
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <p class="testi-text">Beautiful salon setting, great conversation, and a perfect haircut! Overall great experience and will recommend to friends.</p>
+                <p class="testi-author">Kristin Reyes</p>
+            </div>
+            <div class="testi-card r r-d2">
+                <div class="testi-stars">
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <p class="testi-text">She did an excellent job! She listened to my needs and wants, and delivered. I highly recommend her to anyone who wants their hair done right!</p>
+                <p class="testi-author">Lori</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ LOCATION ═══════ -->
+<section class="location" id="location">
+    <div class="container loc-grid">
+        <div class="loc-info">
+            <p class="eyebrow r">Find Us</p>
+            <h2 class="heading r r-d1">Visit Our<br><em>Studio</em></h2>
+            <div class="rose-line r r-d2"></div>
+            <div class="hours-card r r-d3">
+                <h3 class="hours-title">Opening Hours</h3>
+                <div class="hours-row"><span class="hours-day">Monday</span><span class="hours-time">10:00 AM – 5:00 PM</span></div>
+                <div class="hours-row"><span class="hours-day">Tuesday</span><span class="hours-time">10:00 AM – 5:00 PM</span></div>
+                <div class="hours-row"><span class="hours-day">Wednesday</span><span class="hours-time">10:00 AM – 5:00 PM</span></div>
+                <div class="hours-row"><span class="hours-day">Thursday</span><span class="hours-time">10:00 AM – 5:00 PM</span></div>
+                <div class="hours-row"><span class="hours-day">Friday</span><span class="hours-time">10:00 AM – 2:00 PM</span></div>
+                <div class="hours-row"><span class="hours-day">Saturday</span><span class="hours-closed">Closed</span></div>
+                <div class="hours-row"><span class="hours-day">Sunday</span><span class="hours-time">10:00 AM – 5:00 PM</span></div>
+                <div class="hours-addr">
+                    <p>Lampasas, Texas, USA</p>
+                    <a href="https://www.google.com/maps/place/1707+Studio/@31.0658744,-98.1740852,17z/data=!3m1!4b1!4m6!3m5!1s0x865a957b3942b5df:0x8493d24a757dfaad!8m2!3d31.0658698!4d-98.1715103!16s%2Fg%2F11mz9q39m3?entry=ttu" target="_blank" rel="noopener">Open in Google Maps →</a>
+                </div>
+            </div>
+        </div>
+        <div class="map-wrap r r-d2">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3406.5!2d-98.1740852!3d31.0658744!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x865a957b3942b5df%3A0x8493d24a757dfaad!2s1707%20Studio!5e0!3m2!1sen!2sus!4v1715000000000!5m2!1sen!2sus" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="1707 Studio Map"></iframe>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ CTA ═══════ -->
+<section class="cta" id="contact">
+    <div class="container cta-inner">
+        <p class="eyebrow r">Ready?</p>
+        <h2 class="heading heading-white r r-d1">Your next chapter<br>starts <em>here</em></h2>
+        <div class="rose-line rose-line-center r r-d2"></div>
+        <p class="cta-sub r r-d2">Book your appointment today and let us create the look you've been dreaming of.</p>
+        <div class="cta-btns r r-d3">
+            <a href="https://booksy.com/en-us/1689100_1707-studio_hair-salon_37047_lampasas?do=invite" target="_blank" rel="noopener" class="btn btn-fill"><span>Book Now on Booksy</span></a>
+            <a href="tel:+12545350696" class="cta-contact">
+                <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.362 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.338 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+                Call
+            </a>
+            <a href="https://wa.me/12545350696" target="_blank" rel="noopener" class="cta-contact">
+                <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+                WhatsApp
+            </a>
+            <a href="mailto:luxhairbyshy@gmail.com" class="cta-contact">
+                <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+                Email
+            </a>
+            <a href="https://www.google.com/maps/place/1707+Studio/@31.0658744,-98.1740852,17z/data=!3m1!4b1!4m6!3m5!1s0x865a957b3942b5df:0x8493d24a757dfaad!8m2!3d31.0658698!4d-98.1715103!16s%2Fg%2F11mz9q39m3?entry=ttu&g_ep=EgoyMDI2MDUwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="cta-contact">
+                <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                Google Maps
+            </a>
+        </div>
+        <div class="cta-info r r-d4">
+            <a href="tel:+12545350696">+1 254-535-0696</a> &nbsp;&middot;&nbsp;
+            <a href="mailto:luxhairbyshy@gmail.com">luxhairbyshy@gmail.com</a>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════ FOOTER ═══════ -->
+<footer class="footer">
+    <div class="container footer-inner">
+        <span class="footer-brand">1707 <span>Studio</span></span>
+        <span class="footer-copy">&copy; 2025 1707 Studio. All rights reserved.</span>
+        <div class="footer-socials">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram">
+                <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook">
+                <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+            </a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // ── Custom Cursor ──
+    const dot = document.getElementById('cursorDot');
+    const ring = document.getElementById('cursorRing');
+    let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+
+    document.addEventListener('mousemove', e => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        dot.style.left = mouseX - 3.5 + 'px';
+        dot.style.top = mouseY - 3.5 + 'px';
+    });
+
+    function animateCursor() {
+        ringX += (mouseX - ringX) * .12;
+        ringY += (mouseY - ringY) * .12;
+        ring.style.left = ringX + 'px';
+        ring.style.top = ringY + 'px';
+        requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+
+    document.querySelectorAll('a, button').forEach(el => {
+        el.addEventListener('mouseenter', () => {
+            ring.style.transform = 'translate(-50%, -50%) scale(1.6)';
+            ring.style.borderColor = 'var(--rose-accent)';
+            dot.style.transform = 'scale(0)';
+        });
+        el.addEventListener('mouseleave', () => {
+            ring.style.transform = 'translate(-50%, -50%) scale(1)';
+            ring.style.borderColor = 'var(--rose-mid)';
+            dot.style.transform = 'scale(1)';
+        });
+    });
+
+    // ── Nav Scroll ──
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+        nav.classList.toggle('scrolled', window.scrollY > 50);
+    });
+
+    // ── Sidebar ──
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebarOverlay');
+
+    document.getElementById('burger').addEventListener('click', () => {
+        sidebar.classList.add('open');
+        sidebarOverlay.classList.add('open');
+        document.body.style.overflow = 'hidden';
+    });
+
+    document.getElementById('sidebarClose').addEventListener('click', closeSidebar);
+    sidebarOverlay.addEventListener('click', closeSidebar);
+
+    function closeSidebar() {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('open');
+        document.body.style.overflow = '';
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeSidebar();
+    });
+
+    // ── Scroll Reveal ──
+    const reveals = document.querySelectorAll('.r');
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('vis');
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: .1, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => observer.observe(el));
+
+    // ── Hero parallax ──
+    const heroVisual = document.querySelector('.hero-visual-frame');
+    if (heroVisual) {
+        window.addEventListener('scroll', () => {
+            const scrolled = window.scrollY;
+            if (scrolled < window.innerHeight) {
+                heroVisual.style.transform = `translateY(${scrolled * .08}px)`;
+            }
+        });
+    }
+
+    // ── Active nav link ──
+    const sections = document.querySelectorAll('section[id]');
+    window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+            const top = section.offsetTop - 200;
+            if (window.scrollY >= top) current = section.getAttribute('id');
+        });
+        document.querySelectorAll('.nav-menu a').forEach(a => {
+            a.style.color = '';
+            if (a.getAttribute('href') === '#' + current) {
+                a.style.color = 'var(--rose-deep)';
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
